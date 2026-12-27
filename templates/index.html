@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoyageAI — Travel Planner</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <div>
+          <strong>VoyageAI</strong>
+          <span>Travel intelligence</span>
+        </div>
+      </div>
+      <button class="new-trip" id="newTrip" type="button"><span>＋</span> New trip</button>
+      <div class="sidebar-section">
+        <p>Workspace</p>
+        <div class="nav-item active"><span>◇</span> Trip planner</div>
+        <div class="nav-item"><span>⌁</span> Saved trips</div>
+      </div>
+      <div class="status-card">
+        <span class="status-dot"></span>
+        <div><strong>Travel agents</strong><small>All systems ready</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI TRAVEL CONCIERGE</p>
+          <h1>Where should we go next?</h1>
+        </div>
+        <div class="trip-status" id="tripStatus">Ready to plan</div>
+      </header>
+
+      <section class="workspace">
+        <div class="conversation">
+          <div class="welcome" id="welcome">
+            <div class="welcome-icon">✦</div>
+            <h2>Plan a trip in one conversation</h2>
+            <p>Tell me your destination, dates, budget, and travel style.</p>
+            <div class="suggestions">
+              <button type="button" data-prompt="Plan a 5-day romantic trip to Paris for two in April, mid-range budget">Paris for two</button>
+              <button type="button" data-prompt="Plan a 7-day family adventure in Bali under $2500">Family adventure</button>
+              <button type="button" data-prompt="Find a budget-friendly 4-day weekend in Tokyo for solo travel">Solo in Tokyo</button>
+            </div>
+          </div>
+
+          <div class="messages" id="messages" aria-live="polite"></div>
+
+          <form class="composer" id="travelForm">
+            <textarea id="message" rows="2" maxlength="2000"
+              placeholder="Describe your ideal trip…" required></textarea>
+            <div class="composer-footer">
+              <span id="threadLabel">New conversation</span>
+              <button type="submit" id="submitButton">
+                <span class="button-label">Plan my trip</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="details" id="details">
+          <div class="details-empty">
+            <div class="empty-orbit">✈</div>
+            <h3>Trip details</h3>
+            <p>Your flights, stays, and itinerary will appear here.</p>
+          </div>
+          <div class="results" id="results" hidden>
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-tab="answer" type="button">Summary</button>
+              <button class="tab" data-tab="flights" type="button">Flights</button>
+              <button class="tab" data-tab="hotels" type="button">Hotels</button>
+              <button class="tab" data-tab="itinerary" type="button">Itinerary</button>
+            </div>
+            <div class="tab-panel" id="tabPanel"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
