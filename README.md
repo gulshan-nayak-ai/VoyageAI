@@ -1,14 +1,156 @@
 # VoyageAI
-An enterprise-grade Multi-Agent AI Travel Planning System built with LangGraph, MCP, Supervisor-based orchestration, AI Guardrails, and Human-in-the-Loop (HITL) workflows for intelligent, secure, and autonomous travel planning.
 
-```bash
-conda create -n travel python=3.11 -y
+VoyageAI is a multi-agent travel planning application built with FastAPI, LangGraph, and Groq. It coordinates flight search, hotel research, itinerary generation, and a final travel summary through a web interface.
+
+## Features
+
+- Interactive travel planning UI
+- LangGraph workflow with dedicated agents for flights, hotels, itineraries, and final summaries
+- Flight search through AviationStack
+- Hotel and destination research through Tavily
+- Groq-powered planning with `openai/gpt-oss-120b`
+- PostgreSQL-backed LangGraph conversation checkpoints
+- REST API for travel requests and health checks
+
+## Project structure
+
+```text
+VoyageAI/
+|-- app.py                 # FastAPI application and API routes
+|-- backend.py             # LangGraph agents, workflow, and PostgreSQL checkpointer
+|-- tools/
+|   |-- flight_tool.py     # AviationStack flight search
+|   `-- tavily_tool.py     # Tavily hotel/destination search
+|-- templates/index.html   # Web interface
+|-- static/                # Frontend assets
+`-- requirements.txt       # Python dependencies
 ```
 
+## Prerequisites
+
+- Python 3.11+
+- PostgreSQL
+- API credentials for:
+  - Groq
+  - AviationStack
+  - Tavily
+
+## Installation
+
+Create and activate a virtual environment:
+
 ```bash
-conda activate travel
+python -m venv .venv
 ```
+
+Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Linux/macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
+
+## Configuration
+
+Create a `.env` file in the project root:
+
+```dotenv
+GROQ_API_KEY=your_groq_api_key
+AVIATIONSTACK_API_KEY=your_aviationstack_api_key
+TAVILY_API_KEY=your_tavily_api_key
+DATABASE_URL=postgresql://user:password@host:5432/database
+DEFAULT_ORIGIN_IATA=BBI
+```
+
+`DATABASE_URL` must point to a PostgreSQL database that the application can access. LangGraph creates its required checkpoint tables during startup.
+
+Optional variables for LangSmith tracing:
+
+```dotenv
+LANGSMITH_TRACING=true
+LANGSMITH_ENDPOINT=https://api.smith.langsmith.com
+LANGSMITH_API_KEY=your_langsmith_api_key
+LANGSMITH_PROJECT=voyage-ai
+```
+
+Keep credentials out of source control. `.env` is ignored by Git in this repository.
+
+## Running locally
+
+Start the application:
+
+```bash
+python app.py
+```
+
+Or run it through Uvicorn:
+
+```bash
+uvicorn app:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Open `http://127.0.0.1:8000`.
+
+## API
+
+### Health check
+
+```http
+GET /health
+```
+
+Example response:
+
+```json
+{
+  "status": "ok",
+  "message": "AI Travel Planner API is running"
+}
+```
+
+### Plan a trip
+
+```http
+POST /api/travel
+Content-Type: application/json
+
+{
+  "message": "Plan a 5-day trip to Paris for two in April",
+  "thread_id": "optional-conversation-id"
+}
+```
+
+Omit `thread_id` to start a new conversation, or reuse the returned `thread_id` to continue one. The response includes the final answer, flight results, hotel results, itinerary, and LLM call count.
+
+## Workflow
+
+The LangGraph workflow runs in this order:
+
+1. Flight agent searches for flight options.
+2. Hotel agent searches for hotel recommendations.
+3. Itinerary agent builds a trip itinerary.
+4. Final agent produces a consolidated travel summary.
+
+State is persisted in PostgreSQL using `PostgresSaver`, allowing conversations to continue when a thread ID is reused.
+
+## Development notes
+
+- The FastAPI entry point binds to `127.0.0.1:8000` when `python app.py` is used.
+- An empty travel message returns HTTP 400.
+- Backend failures return HTTP 500 with the error message.
+- API documentation is available at `/docs` while the application is running.
+
+## License
+
+See [LICENSE](LICENSE).
