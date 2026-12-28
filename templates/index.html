@@ -66,6 +66,14 @@
         </div>
 
         <aside class="details" id="details">
+          <div class="orchestration" id="orchestration" hidden>
+            <div class="orchestration-heading">
+              <span>Agent orchestration</span>
+              <span class="live-badge">LIVE</span>
+            </div>
+            <div class="agent-flow" id="agentFlow"></div>
+            <div class="reasoning" id="supervisorReasoning"></div>
+          </div>
           <div class="details-empty">
             <div class="empty-orbit">✈</div>
             <h3>Trip details</h3>
@@ -76,6 +84,7 @@
               <button class="tab active" data-tab="answer" type="button">Summary</button>
               <button class="tab" data-tab="flights" type="button">Flights</button>
               <button class="tab" data-tab="hotels" type="button">Hotels</button>
+              <button class="tab" data-tab="weather" type="button">Weather</button>
               <button class="tab" data-tab="itinerary" type="button">Itinerary</button>
             </div>
             <div class="tab-panel" id="tabPanel"></div>

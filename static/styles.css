@@ -63,6 +63,32 @@ button, textarea { font: inherit; }
 .arrow { margin-left:10px;font-size:16px; }
 
 .details { background:white; min-width:0; overflow:hidden; display:flex; flex-direction:column; }
+.orchestration { border-bottom:1px solid var(--line); padding:16px 20px 14px; background:#fbfcf8; }
+.orchestration-heading { display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#607069; }
+.live-badge { color:#287052;background:#dff1e6;border-radius:10px;padding:3px 7px;font-size:8px;letter-spacing:1px; }
+.agent-flow { display:flex;gap:8px;margin-top:12px;flex-wrap:wrap; }
+.agent-step { flex:1;min-width:100px;display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:7px;background:white; }
+.agent-node { width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#dfe9e4;color:#356554;font-size:11px;flex:none; }
+.agent-step.active .agent-node { background:#e9edbc;color:#55601d; }
+.agent-step.blocked .agent-node { background:#f6dddd;color:#9b3d3d; }
+.agent-step strong,.agent-step small { display:block; }
+.agent-step strong { font-size:11px; }
+.agent-step small { color:#87918d;font-size:9px;margin-top:2px;white-space:normal; }
+.reasoning { margin-top:10px;font-size:11px;color:#69756f; }
+.reasoning strong { color:#42534d; }
+.reasoning p { margin:3px 0 0;line-height:1.35; }
+.approval-card { align-self:flex-start;width:min(560px,88%);border:1px solid #bccbb0;border-radius:12px;background:#f7f9ef;padding:14px 16px;box-shadow:0 8px 24px #27362f12; }
+.approval-title { display:flex;justify-content:space-between;align-items:center;color:#315b49;font-weight:700;font-size:13px; }
+.approval-title small { color:#83918a;font-weight:500; }
+.approval-card p { margin:8px 0;font-size:12px;color:#5f6c67; }
+.approval-feedback { width:100%;resize:vertical;border:1px solid #d5d9ce;border-radius:8px;padding:8px;outline:none;font:inherit;font-size:12px; }
+.approval-feedback:focus { border-color:#75978b; }
+.approval-feedback.required { border-color:#b85b5b;background:#fffafa; }
+.approval-actions { display:flex;justify-content:flex-end;gap:8px;margin-top:8px; }
+.approval-actions button { border-radius:7px;padding:8px 11px;cursor:pointer;font-size:12px;font-weight:700; }
+.approve-button { border:0;background:var(--green);color:white; }
+.revise-button { border:1px solid #cdd3c7;background:white;color:#53625d; }
+.approval-actions button:disabled { opacity:.6;cursor:wait; }
 .details-empty { margin:auto;text-align:center;padding:30px;color:#8b948f; }
 .empty-orbit { width:74px;height:74px;border:1px dashed #bdc7c2;border-radius:50%;display:grid;place-items:center;margin:auto;font-size:25px;color:var(--green); }
 .details-empty h3 { color:var(--ink);font:500 20px Georgia,serif;margin:18px 0 6px; }
