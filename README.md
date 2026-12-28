@@ -2,6 +2,28 @@
 
 VoyageAI is a multi-agent travel planning application built with FastAPI, LangGraph, and Groq. It coordinates flight search, hotel research, itinerary generation, and a final travel summary through a web interface.
 
+<img width="1355" height="588" alt="image" src="https://github.com/user-attachments/assets/e39ae698-5635-4041-9a9f-35aa370d592d" />
+
+<img width="728" height="382" alt="image" src="https://github.com/user-attachments/assets/23c39b67-c14c-4842-9c18-2b37822bbb6a" />
+
+<img width="740" height="454" alt="image" src="https://github.com/user-attachments/assets/d5e61000-47e5-4efc-bdbb-2dc7ec6a18f8" />
+
+<img width="728" height="370" alt="image" src="https://github.com/user-attachments/assets/b5528940-3ebc-48b6-be13-7771fbc07141" />
+
+<img width="690" height="342" alt="image" src="https://github.com/user-attachments/assets/a127be83-9d49-4437-8a86-b7993f191465" />
+
+<img width="758" height="378" alt="image" src="https://github.com/user-attachments/assets/d8176e8e-1195-437c-a463-3d422347bfab" />
+
+<img width="751" height="495" alt="image" src="https://github.com/user-attachments/assets/ac87c650-ecb1-480b-8b93-76aab995d364" />
+
+
+<img width="753" height="597" alt="image" src="https://github.com/user-attachments/assets/28d67123-61c8-436c-a216-2c17fc4caf82" />
+
+
+
+
+
+
 ## Features
 
 - Interactive travel planning UI
