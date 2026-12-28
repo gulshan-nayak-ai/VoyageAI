@@ -17,6 +17,7 @@ VoyageAI is a multi-agent travel planning application built with FastAPI, LangGr
 <img width="751" height="495" alt="image" src="https://github.com/user-attachments/assets/ac87c650-ecb1-480b-8b93-76aab995d364" />
 
 
+<img width="753" height="597" alt="image" src="https://github.com/user-attachments/assets/28d67123-61c8-436c-a216-2c17fc4caf82" />
 
 
 
